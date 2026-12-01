@@ -27,7 +27,6 @@ function initialize(){
  <div class="pixel-controls"><div class="pixel-buttons"><button type="button" class="pixel-button" data-restart aria-label="В начало песни" disabled>↺</button><button type="button" class="pixel-button pixel-play" data-play aria-label="Включить песню" disabled><span class="pixel-play-symbol" aria-hidden="true"></span></button></div><label aria-label="Громкость">♫ <input class="pixel-volume" type="range" aria-label="Громкость" min="0" max="1" step="0.05" value="0.7"></label></div>
  <div class="pixel-files"><label class="pixel-upload">+ Песня<input type="file" accept="audio/*" data-audio-file></label><label class="pixel-upload">+ Текст .lrc<input type="file" accept=".lrc,text/plain" data-lyrics-file></label></div>
  <p class="pixel-status" role="status">Выбери аудиофайл To Be Alright ♡ Файл останется на твоём устройстве.</p>
- <a class="pixel-source" href="https://genius.com/Aurora-to-be-alright-lyrics" target="_blank" rel="noopener noreferrer">Текст на Genius ↗</a>
  <div class="pixel-lyrics" hidden aria-label="Текст песни"></div>`;
  companion.append(panel);
  const q=selector=>panel.querySelector(selector),audio=q('audio'),play=q('[data-play]'),restart=q('[data-restart]'),progress=q('.pixel-progress'),lyrics=q('.pixel-lyrics'),status=q('.pixel-status');
