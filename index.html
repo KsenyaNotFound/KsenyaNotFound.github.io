@@ -101,14 +101,24 @@
         link.style.setProperty("--shimmer-offset", `-${index}s`);
 
         const icon = document.createElement("canvas");
-        icon.width = icon.height = 16;
+        const pixelSize = 2;
+        icon.width = icon.height = 16 * pixelSize;
         icon.setAttribute("aria-hidden", "true");
         const context = icon.getContext("2d");
-        context.fillStyle = "#fff8fd";
+        const ink = [];
         pixels.forEach((line, y) => {
           [...line].forEach((pixel, x) => {
-            if (pixel === "#") context.fillRect(x, y, 1, 1);
+            if (pixel === "#") ink.push({ x, y });
           });
+        });
+        const columns = ink.map(pixel => pixel.x);
+        const rows = ink.map(pixel => pixel.y);
+        // Center the visible drawing, including sprites with uneven transparent margins.
+        const offsetX = 15 - Math.min(...columns) - Math.max(...columns);
+        const offsetY = 15 - Math.min(...rows) - Math.max(...rows);
+        context.fillStyle = "#fff8fd";
+        ink.forEach(({ x, y }) => {
+          context.fillRect(x * pixelSize + offsetX, y * pixelSize + offsetY, pixelSize, pixelSize);
         });
         link.append(icon);
         row.append(link);
@@ -245,7 +255,7 @@ img { display: block; max-width: 100%; }
   scroll-snap-align: start;
 }
 
-canvas {
+#waveCanvas, #waveCanvasMirror {
   position: absolute;
   inset: 0;
   width: 100%;
