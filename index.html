@@ -10,6 +10,28 @@
     const isContactPage = () => window.location.hash === "#contact";
     const contactPage = isContactPage();
 
+    function formatAge(today = new Date()) {
+      const birthday = { year: 2002, month: 10, day: 22 };
+      const dateParts = new Intl.DateTimeFormat("ru-RU", {
+        timeZone: "Asia/Yekaterinburg",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+      }).formatToParts(today);
+      const year = Number(dateParts.find(part => part.type === "year").value);
+      const month = Number(dateParts.find(part => part.type === "month").value);
+      const day = Number(dateParts.find(part => part.type === "day").value);
+
+      let age = year - birthday.year;
+      if (month < birthday.month || (month === birthday.month && day < birthday.day)) {
+        age -= 1;
+      }
+
+      const forms = { one: "год", few: "года", many: "лет" };
+      const form = new Intl.PluralRules("ru").select(age);
+      return `${age} ${forms[form]}`;
+    }
+
     function showHome() {
       const style = document.createElement("style");
       style.textContent = `
@@ -703,7 +725,7 @@ a:focus-visible, button:focus-visible {
           <button class="flip-container cat-card-light" type="button" aria-label="О Ксении: перевернуть карточку" aria-pressed="false">
             <span class="flipper">
               <span class="front"><img src="${assets["image/cat-pink-pixel.png"]}" alt="Розовый кот выглядывает на белом фоне" loading="lazy"></span>
-              <span class="back">Приветствую! Меня зовут Ксения, мне 22 года, и я занимаюсь вёрсткой сайтов. Сейчас вы находитесь
+              <span class="back">Приветствую! Меня зовут Ксения, мне ${formatAge()}, и я занимаюсь вёрсткой сайтов. Сейчас вы находитесь
                 в моей личной визитной карточке, которую я разрабатывала сама.
                 Я также работаю преподавателем, и учу ребят как делать такие же сайтики шутка :3</span>
             </span>
