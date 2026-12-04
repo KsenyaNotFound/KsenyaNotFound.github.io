@@ -226,7 +226,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--pink) #fff;
 }
@@ -252,7 +251,6 @@ img { display: block; max-width: 100%; }
   padding: clamp(20px, 5svh, 64px) var(--page-gutter);
   padding-left: max(var(--page-gutter), env(safe-area-inset-left));
   padding-right: max(var(--page-gutter), env(safe-area-inset-right));
-  scroll-snap-align: start;
 }
 
 #waveCanvas, #waveCanvasMirror {
@@ -849,7 +847,6 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-  html { scroll-snap-type: none; }
   .hero { gap: 8px; }
   .top-image { width: min(240px, 44svh); }
   .welcome-text { font-size: clamp(28px, 7svh, 40px); }
